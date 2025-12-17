@@ -1,0 +1,86 @@
+spring:
+  application:
+    name: ecom-batch
+#  mongodb configuration
+
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: ecom_db
+      auto-index-creation: true
+    redis:
+      url: redis://localhost:6379
+      jedis:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+      timeout: 600000ms
+
+  activemq:
+    broker-url: tcp://localhost:61616
+    user: admin
+    password: admin
+    packages:
+      trust-all: true
+
+  jms:
+    pub-sub-domain: false
+
+  batch:
+    jdbc:
+      initialize-schema: never
+    job:
+      enabled: false
+
+  #file upload configuration
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  #server configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  error:
+    include-message: always
+    include-binding-errors: always
+
+
+jwt:
+  secret: "dfgjdfgbafgathalalghagfewrewr"
+  expiration: 3600000
+  refresh-expiration: 86400000
+  header: Authorization
+  prefix: Bearer
+
+cache:
+  default-ttl: 3600
+  product-ttl: 3600
+  category-ttl: 7200
+
+logging:
+  level:
+    root: INFO
+    shoumik.example: DEBUG
+    org.springframework.data.mongodb: DEBUG
+    org.springframework.security: DEBUG
+
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+  file:
+    name: logs/ecom.log
+
+app:
+  name: Ecom-batch
+  version: 1.0.0
+  upload-dir: ./uploads
+  allowed-origins: http://localhost:3000, http:://localhost:5173
+
